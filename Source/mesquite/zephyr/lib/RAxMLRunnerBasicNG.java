@@ -449,8 +449,8 @@ public abstract class RAxMLRunnerBasicNG extends RAxMLRunnerBasic  implements Ke
 	//String arguments;
 	/*.................................................................................................................*/
 	public String getAdditionalArguments() {
-		if (MesquiteInteger.isCombinable(employerForcedNumberProcessors))   // employer has forced the issue
-			return " --threads "+ employerForcedNumberProcessors + " "; 
+		if (MesquiteInteger.isCombinable(numCoresPerInferenceSetByEmployer))   // employer has forced the issue
+			return " --threads "+ numCoresPerInferenceSetByEmployer + " "; 
 		else {
 			boolean auto = autoNumProcessors;
 			if (autoNumProcessorsCheckBox != null)

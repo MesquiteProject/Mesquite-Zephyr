@@ -38,6 +38,7 @@ public abstract class RAxMLRunnerBasic extends RAxMLRunner  implements KeyListen
 	protected IntegerField numProcessorsField;
 	protected RadioButtons threadingRadioButtons;
 
+	protected int numCoresPerInferenceSetByEmployer = MesquiteInteger.impossible; 
 
 
 	public String getExecutableName() {
@@ -63,7 +64,14 @@ public abstract class RAxMLRunnerBasic extends RAxMLRunner  implements KeyListen
 			}
 			externalProcRunner.setProcessRequester(this);
 			return externalProcRunner;
-		} else
+		} 
+			else if (checker.compare(this.getClass(), "Forces the number of cores to be used to a specific number ", "[numProcessors]", commandName, "setUseNumCoresPerInference")) {
+				int temp = MesquiteInteger.fromString(parser.getFirstToken(arguments));
+				if (MesquiteInteger.isCombinable(temp))
+					numCoresPerInferenceSetByEmployer = temp;
+				return null;
+			}
+		else
 			return super.doCommand(commandName, arguments, checker);
 	}	
 
@@ -145,6 +153,9 @@ public abstract class RAxMLRunnerBasic extends RAxMLRunner  implements KeyListen
 	/*.................................................................................................................*/
 	public String maxNumProcessorsMessage() {
 		return "";
+	}
+	public boolean employerHasForcedNumberProcessors() {
+		return MesquiteInteger.isCombinable(numCoresPerInferenceSetByEmployer);
 	}
 	/*.................................................................................................................*/
 	public void checkFields() {

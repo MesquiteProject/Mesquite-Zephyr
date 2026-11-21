@@ -93,7 +93,6 @@ public abstract class ZephyrRunner extends MesquiteModule implements ExternalPro
 	private String programVersion = "";
 	protected static String composeProgramCommand = "composeProgramCommand";
 	protected boolean hasApp = false;
-	protected int employerForcedNumberProcessors = MesquiteInteger.impossible;
 
 	protected NameReference freqRef = NameReference.getNameReference("consensusFrequency");
 
@@ -292,9 +291,6 @@ public abstract class ZephyrRunner extends MesquiteModule implements ExternalPro
 		return this;
 	}
 
-	public boolean employerHasForcedNumberProcessors() {
-		return MesquiteInteger.isCombinable(employerForcedNumberProcessors);
-	}
 	/*.................................................................................................................*/
 	// each Runner should have its own interpreter for re-entrancy and parameter setting issues
 	FileInterpreterI exporter = null;
@@ -1046,10 +1042,8 @@ public abstract class ZephyrRunner extends MesquiteModule implements ExternalPro
 				partitionScheme = temp;
 			return null;
 		}
-		else if (checker.compare(this.getClass(), "Forces the number of cores to be used to a specific number ", "[numProcessors]", commandName, "forceNumProcessors")) {
-			int temp = MesquiteInteger.fromString(parser.getFirstToken(arguments));
-			if (MesquiteInteger.isCombinable(temp))
-				employerForcedNumberProcessors = temp;
+		else if (checker.compare(this.getClass(), "Sets the number of cores per inference to a specific number ", "[numProcessors]", commandName, "setUseNumCoresPerInference")) {
+			// this should remain just to absorb the command for those subclasses that don't process the command; otherwise they should override this handling -- see RAxMLRunnerBasic
 			return null;
 		}
 		else return super.doCommand(commandName, arguments, checker);

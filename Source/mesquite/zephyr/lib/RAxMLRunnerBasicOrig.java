@@ -439,8 +439,8 @@ public abstract class RAxMLRunnerBasicOrig extends RAxMLRunnerBasic  implements 
 		if (threadingRadioButtons!=null)
 			thread = threadingRadioButtons.getValue()==THREADING_PTHREADS;
 		if (thread) {
-			if (MesquiteInteger.isCombinable(employerForcedNumberProcessors))   // employer has forced the issue
-				return " -T "+ employerForcedNumberProcessors + " ";   
+			if (MesquiteInteger.isCombinable(numCoresPerInferenceSetByEmployer))   // employer has forced the issue
+				return " -T "+ numCoresPerInferenceSetByEmployer + " ";   
 			else 
 				return " -T "+ MesquiteInteger.maximum(numProcessors, getMinimumNumberOfCoresRequired()) + " ";  
 		}

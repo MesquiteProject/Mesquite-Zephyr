@@ -155,10 +155,6 @@ public abstract class IQTreeRunnerBasic extends IQTreeRunner  implements ActionL
 		numProcessorsField = dialog.addIntegerField("Number of cores", numProcessors, 8, 1, MesquiteInteger.infinite);
 		numProcessorsField.getTextField().setEnabled(numProcessorsRadioButtons.getValue() == 1);
 		dialog.addHorizontalLine(1);
-		if (employerHasForcedNumberProcessors()) {
-			numProcessorsField.setEnabled(false);
-			numProcessorsRadioButtons.setEnabledCheckboxGroup(false);
-		}
 
 		dialog.addLabelSmallText("This version of Zephyr requires IQTREE 2.0 or later");		
 		//dialog.addLabelSmallText("This version of Zephyr tested on the following "+getExecutableName()+" version(s): " + getTestedProgramVersions());
@@ -340,14 +336,12 @@ public abstract class IQTreeRunnerBasic extends IQTreeRunner  implements ActionL
 		} else {
 			getArguments(arguments, dataFileName, setsFileName, substitutionModel, otherOptions, searchStyle, bootResampleStyle, bootstrapreps, bootstrapSeed, numSearchRuns, numUFBootRuns, partitionScheme, partitionLinkage, outgroupTaxSetString, null, doALRT, alrtReps, true);
 		}
-		if (MesquiteInteger.isCombinable(employerForcedNumberProcessors))   // employer has forced the issue
-			arguments.append(" -T "+ employerForcedNumberProcessors + " ");   
-		else {
+
 			if (autoNumProcessors)
 				arguments.append(" -T AUTO ");   
 			else
 				arguments.append(" -T "+ MesquiteInteger.maximum(numProcessors, getMinimumNumberOfCoresRequired()) + " ");   
-		}
+		
 
 		if (!isPreflight && isVerbose())
 			logln(getExecutableName() + " arguments: \n" + arguments.getValue() + "\n");
