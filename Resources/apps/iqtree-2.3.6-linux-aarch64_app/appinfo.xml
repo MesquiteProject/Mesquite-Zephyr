@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mesquite>
+  <externalCommunication version="1">
+    <appinfo>
+      <appname>IQ-TREE</appname>
+      <compiledas>linux.aarch64</compiledas>
+      <path>iqtree2</path>
+      <version>2.3.6</version>
+      <URL>https://www.iqtree.org/</URL>
+      <licenseURL>
+      https://github.com/iqtree/iqtree2/blob/master/LICENSE
+      </licenseURL>
+    </appinfo>
+  </externalCommunication>
+</mesquite>

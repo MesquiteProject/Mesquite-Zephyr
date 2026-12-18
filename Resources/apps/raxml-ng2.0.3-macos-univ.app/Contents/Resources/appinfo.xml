@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mesquite>
+  <externalCommunication version="1">
+    <appinfo>
+      <appname>RAxML-NG</appname>
+      <compiledas>macos.univ</compiledas>
+      <path>Contents/MacOS/raxml-ng</path>
+      <version>2.0.3</version>
+      <URL>https://github.com/amkozlov/raxml-ng</URL>
+      <licenseURL>
+      https://www.gnu.org/licenses/agpl-3.0.en.html#license-text</licenseURL>
+    </appinfo>
+  </externalCommunication>
+</mesquite>

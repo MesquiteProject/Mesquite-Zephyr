@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mesquite>
+  <externalCommunication version="1">
+    <appinfo>
+      <appname>PAUP</appname>
+      <compiledas>windows.x86</compiledas>
+      <path>paup4c.exe</path>
+      <version>4a169</version>
+      <URL>http://paup.phylosolutions.com</URL>
+      <licenseURL></licenseURL>
+    </appinfo>
+  </externalCommunication>
+</mesquite>

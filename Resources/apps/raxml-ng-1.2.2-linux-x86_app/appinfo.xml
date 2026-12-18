@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mesquite>
+  <externalCommunication version="1">
+    <appinfo>
+      <appname>RAxML-NG</appname>
+      <compiledas>linux.x86</compiledas>
+      <path>raxml-ng</path>
+      <version>1.2.2</version>
+      <URL>https://github.com/amkozlov/raxml-ng</URL>
+      <licenseURL>
+      https://www.gnu.org/licenses/gpl-3.0.txt
+      </licenseURL>
+    </appinfo>
+  </externalCommunication>
+</mesquite>

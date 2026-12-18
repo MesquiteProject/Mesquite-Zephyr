@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mesquite>
+  <externalCommunication version="1">
+    <appinfo>
+      <appname>RAxML</appname>
+      <compiledas>linux.x86</compiledas>
+      <path>raxml</path>
+      <version>8.2.13 PTHREADS-SSE3</version>
+      <otherproperties>PTHREADS</otherproperties>
+      <URL>https://cme.h-its.org/exelixis/web/software/raxml/</URL>
+      <licenseURL>
+      https://www.gnu.org/licenses/gpl-3.0.txt
+      </licenseURL>
+    </appinfo>
+  </externalCommunication>
+</mesquite>

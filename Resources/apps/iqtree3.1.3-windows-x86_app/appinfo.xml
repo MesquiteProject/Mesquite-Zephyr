@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mesquite>
+  <externalCommunication version="1">
+    <appinfo>
+      <appname>IQ-TREE</appname>
+      <compiledas>windows.x86</compiledas>
+      <path>iqtree3</path>
+      <version>3.1.3</version>
+      <URL>http://www.iqtree.org</URL>
+      <licenseURL>
+      https://www.gnu.org/licenses/gpl-3.0.txt
+      </licenseURL>
+    </appinfo>
+  </externalCommunication>
+</mesquite>
